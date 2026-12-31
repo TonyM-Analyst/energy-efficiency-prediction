@@ -1,7 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-def load_dataset(file_path: Path) -> pd.Dataframe:
+def load_dataset(file_path: Path) -> pd.DataFrame:
     """
     Load a dataset from a CSV file into a pandas DataFrame.
 
@@ -11,4 +11,4 @@ def load_dataset(file_path: Path) -> pd.Dataframe:
     Returns:
         pd.DataFrame: The loaded dataset as a pandas DataFrame.
     """
-    return pd.read_excel(file_path)
+    return pd.read_excel(file_path, engine ='openpyxl')
