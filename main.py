@@ -1,26 +1,40 @@
 from pathlib import Path
+from sklearn.model_selection import train_test_split
+
 from data_loader import load_dataset
+from exploration import explore_dataset
+
 
 def main():
     file_path = (
-        Path(__file__).resolve().parent / "data" / "ENB2012_data.xlsx"
+        Path(__file__).resolve().parent
+        / "data"
+        / "ENB2012_data.xlsx"
     )
+
     dataset = load_dataset(file_path)
+
+    X = dataset.drop(
+        columns=["heating_load", "cooling_load"]
+    )
+
+    y = dataset["heating_load"]
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.20,
+        random_state=42
+    )
+
     print("Energy Efficiency Dataset:")
-    print("\nDataset dimensions:")
-    print(dataset.shape)
-    print("\nFirst five observations:")
-        
-    print(dataset.head())
-        
-    print("\nColumn names:")
-    print(dataset.columns.tolist())
-    
-    print("\nMissing values in each column:")
-    print(dataset.isna().sum())
-    
-    print("\nSummary statistics:")
-    print(dataset.describe())
-    
+    print(f"Total observations: {len(dataset)}")
+    print(f"Training observations: {len(X_train)}")
+    print(f"Testing observations: {len(X_test)}")
+    print(f"Number of features: {X.shape[1]}")
+
+    explore_dataset(X_train, y_train)
+
+
 if __name__ == "__main__":
     main()
