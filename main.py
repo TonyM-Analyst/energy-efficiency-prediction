@@ -13,6 +13,7 @@ def main():
     )
 
     dataset = load_dataset(file_path)
+    print(dataset.columns.tolist())
 
     X = dataset.drop(
         columns=["heating_load", "cooling_load"]
