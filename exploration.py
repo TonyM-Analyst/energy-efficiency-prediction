@@ -9,6 +9,15 @@ def explore_dataset(
     Explore the training dataset to identify
     potential feature engineering opportunities.
     """
+    
+    geometry_difference = (
+    features["surface_area"]
+    - features["wall_area"]
+    - 2 * features["roof_area"]
+    )
+
+    print("\nMaximum geometry difference:")
+    print(geometry_difference.abs().max())
 
     print("\nFeature data types:")
     print(features.dtypes)

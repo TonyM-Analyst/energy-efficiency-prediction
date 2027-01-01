@@ -1,8 +1,11 @@
 from pathlib import Path
+
 from sklearn.model_selection import train_test_split
 
 from data_loader import load_dataset
+from evaluation import evaluate_model
 from exploration import explore_dataset
+from model import train_model
 
 
 def main():
@@ -35,6 +38,15 @@ def main():
     print(f"Number of features: {X.shape[1]}")
 
     explore_dataset(X_train, y_train)
+    
+    print("\n--- Baseline Linear Regression Model ---")
+    
+    baseline_model = train_model(X_train, y_train)
+    
+    print("Baseline model trained successfully.")
+
+    print("\n--- Evaluating Baseline Model ---")
+    evaluate_model(baseline_model, X_train, y_train)
 
 
 if __name__ == "__main__":
