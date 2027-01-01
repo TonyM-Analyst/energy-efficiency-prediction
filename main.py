@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 from data_loader import load_dataset
 from evaluation import evaluate_model
 from exploration import explore_dataset
+from feature_engineering import create_feature_model
 from model import train_model
 
 
@@ -48,6 +49,29 @@ def main():
     print("\n--- Evaluating Baseline Model ---")
     evaluate_model(baseline_model, X_train, y_train)
 
+    print("\n--- Encoded Linear Regression Model ---")
+
+    encoded_model = create_feature_model(
+        use_engineered_features=False
+    )
+
+    evaluate_model(
+        encoded_model,
+        X_train,
+        y_train
+    )
+
+    print("\n--- Engineered Linear Regression Model ---")
+
+    engineered_model = create_feature_model(
+        use_engineered_features=True
+    )
+
+    evaluate_model(
+        engineered_model,
+        X_train,
+        y_train
+    )
 
 if __name__ == "__main__":
     main()
